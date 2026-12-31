@@ -1,4 +1,4 @@
-# @rific/skia-web
+# @rific/skia
 
 Load [React Native Skia](https://shopify.github.io/react-native-skia/) on the web before anything draws with it.
 
@@ -9,7 +9,7 @@ This package is the small amount of code that takes: `lazySkia` turns a Skia com
 ## Installation
 
 ```sh
-npm install @rific/skia-web @shopify/react-native-skia
+npm install @rific/skia @shopify/react-native-skia
 ```
 
 The web needs CanvasKit's WASM file in the app's `public` folder. Skia ships a command that copies it there from the version you have installed, so run it after every install:
@@ -42,7 +42,7 @@ export default function BoardHost(props: BoardProps) {
 
 ```tsx
 // BoardHost.web.tsx: the web imports the board only once CanvasKit has loaded
-import { lazySkia } from '@rific/skia-web'
+import { lazySkia } from '@rific/skia'
 
 import type { BoardProps } from './Board'
 

@@ -1,5 +1,5 @@
 {
-  "name": "@rific/skia-web",
+  "name": "@rific/skia",
   "version": "0.1.0",
   "description": "Load React Native Skia on the web before anything draws with it: a lazy host for each Skia component, one CanvasKit loader, and its WASM file found under an Expo base URL",
   "keywords": [
@@ -11,13 +11,13 @@
     "skia",
     "wasm"
   ],
-  "homepage": "https://github.com/jayrdeaton/React-Native-Skia-Web#readme",
+  "homepage": "https://github.com/jayrdeaton/React-Native-Skia#readme",
   "bugs": {
-    "url": "https://github.com/jayrdeaton/React-Native-Skia-Web/issues"
+    "url": "https://github.com/jayrdeaton/React-Native-Skia/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jayrdeaton/React-Native-Skia-Web.git"
+    "url": "git+https://github.com/jayrdeaton/React-Native-Skia.git"
   },
   "license": "MIT",
   "author": "Jay Deaton",

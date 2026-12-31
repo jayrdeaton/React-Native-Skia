@@ -2,9 +2,9 @@
 
 This file provides guidance to Claude Code when working in this repository.
 
-# @rific/skia-web
+# @rific/skia
 
-Load React Native Skia on the web before anything draws with it: a lazy host for each Skia component, one CanvasKit loader, and its WASM file found under an Expo base URL.
+What the apps share for React Native Skia. So far that's its web loader: a lazy host for each Skia component, one CanvasKit loader, and its WASM file found under an Expo base URL.
 
 Part of the `@rific` package ecosystem. The README is the API.
 
@@ -19,7 +19,7 @@ npm run typecheck    # TypeScript type check (tsc --noEmit)
 npm run verify       # lint + test + typecheck + build, in that order
 ```
 
-Always run `npm run lint` before finishing any task. Try a change in an app through yalc, always (Jay): `yalc publish` here, `yalc add @rific/skia-web` and `npm install` in the app, then `npm run build && yalc push` here after each change. Never a packed tarball or `npm link`.
+Always run `npm run lint` before finishing any task. Try a change in an app through yalc, always (Jay): `yalc publish` here, `yalc add @rific/skia` and `npm install` in the app, then `npm run build && yalc push` here after each change. Never a packed tarball or `npm link`.
 
 ## Release
 
@@ -41,6 +41,10 @@ src/
 ## Where it came from (2026-12-30)
 
 `@tastic/hud/skia`, a package for games. The audit of the `@rific` and `@tastic` packages that day found apps that aren't games taking hud for it, or keeping a copy of their own (Swirlio, Distant Cousins), so it moved here (Jay: yes). hud's own copy went in the same round, and its `TriggerGaugeHost` loads Skia through this package.
+
+It was `@rific/skia-web` until the day it was first published (Jay: "I just don't love that web is baked in to the name. Could skia not be a housing for other things?"). So other Skia pieces that more than one app needs can come here too.
+
+**A piece that draws with Skia gets an entry of its own** (`@rific/skia/<name>`), never an export of the main one. The apps' web hosts import `lazySkia` from the main entry before CanvasKit has loaded, and anything it exported that imports Skia would be evaluated with it, too early.
 
 ## What must not change
 
