@@ -2,6 +2,8 @@
 
 Load [React Native Skia](https://shopify.github.io/react-native-skia/) on the web before anything draws with it.
 
+**[Overview](https://rific.jaydeaton.com/packages/skia)**: an info page in the Rific Starter showcase, since this is an optional package with no runnable demo there.
+
 On the web, Skia draws through CanvasKit, a WASM file fetched at runtime. `@shopify/react-native-skia` builds its `Skia` object from CanvasKit when the module is first evaluated, so a component that imports Skia can't even be imported until CanvasKit has loaded. On native there is nothing to wait for.
 
 This package is the small amount of code that takes: `lazySkia` turns a Skia component into one that waits, `loadSkiaWeb` loads CanvasKit once for the whole app, and `locateSkiaWebFile` finds the WASM file under an Expo base URL. It works in any Expo app bundled by Metro.
