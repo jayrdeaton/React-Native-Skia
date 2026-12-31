@@ -1,0 +1,11 @@
+{
+  "extends": "@infinitetoken/tsconfig/react-native",
+  "compilerOptions": {
+    // loadSkiaWeb.web.ts must import Skia's source path (Metro bundles it), but the type check doesn't have to read that source, which needs
+    // react-native and reanimated here and has an unused import of its own. This is the same module's own declarations.
+    "paths": {
+      "@shopify/react-native-skia/src/web": ["./node_modules/@shopify/react-native-skia/lib/typescript/src/web/index.d.ts"]
+    }
+  },
+  "include": ["src"]
+}
