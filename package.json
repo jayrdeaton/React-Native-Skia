@@ -1,6 +1,6 @@
 {
   "name": "@rific/skia",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Load React Native Skia on the web before anything draws with it: a lazy host for each Skia component, one CanvasKit loader, and its WASM file found under an Expo base URL",
   "keywords": [
     "canvaskit",
